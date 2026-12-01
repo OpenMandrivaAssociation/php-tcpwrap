@@ -1,0 +1,14 @@
+TSRMLS_CC is gone in PHP 8, and leaving it here is a syntax error.
+
+diff -ruN tcpwrap-1.2.0/tcpwrap.c tcpwrap-1.2.0.new/tcpwrap.c
+--- tcpwrap-1.2.0/tcpwrap.c	2017-03-21 09:58:40.000000000 +0100
++++ tcpwrap-1.2.0.new/tcpwrap.c	2026-12-01 14:56:02.495021561 +0100
+@@ -101,7 +101,7 @@
+ 	struct hostent host_entry, *result;
+ 
+ 	argc = ZEND_NUM_ARGS();
+-	if (zend_parse_parameters(argc TSRMLS_CC, "ss|sb", &daemon, &daemon_l, &address, &address_l, &user, &user_l, &nodns) == FAILURE) {
++	if (zend_parse_parameters(argc, "ss|sb", &daemon, &daemon_l, &address, &address_l, &user, &user_l, &nodns) == FAILURE) {
+ 		return;
+ 	}
+ 

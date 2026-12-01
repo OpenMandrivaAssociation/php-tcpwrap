@@ -1,21 +1,20 @@
 %define modname tcpwrap
-%define dirname %{modname}
 %define soname %{modname}.so
 %define inifile A24_%{modname}.ini
+%define _disable_ld_no_undefined 1
 
 Summary:	Tcpwrappers bindings for PHP
 Name:		php-%{modname}
-Version:	1.1.3
-Release:	22
+Version:	1.2.0
+Release:	1
 Group:		Development/PHP
 License:	PHP License
 URL:		https://pecl.php.net/package/tcpwrap
 Source0:	http://pecl.php.net/get/%{modname}-%{version}.tgz
 Source1:	%{modname}.ini
-Patch0:		tcpwrap-1.1.3-php54x.diff
+Patch0:		tcpwrap-1.2.0-php86.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	php-devel >= 3:5.2.0
@@ -30,9 +29,8 @@ This package handles /etc/hosts.allow and /etc/hosts.deny files.
 %prep
 
 %setup -q -n %{modname}-%{version}
+%patch 0 -p1
 [ "../package*.xml" != "/" ] && mv ../package*.xml .
-
-%patch0 -p0
 
 cp %{SOURCE1} %{inifile}
 
@@ -40,10 +38,10 @@ cp %{SOURCE1} %{inifile}
 %serverbuild
 
 phpize
-%configure2_5x --with-libdir=%{_lib} \
+%configure --with-libdir=%{_lib} \
     --with-%{modname}=shared,%{_prefix}
 
-%make
+%make_build LIBTOOL=slibtool
 mv modules/*.so .
 
 %install
